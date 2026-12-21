@@ -72,6 +72,28 @@ jobs:
           ls -la "$ANDROID_HOME/build-tools/25.0.3"
           test -x "$ANDROID_HOME/platform-tools/adb"
 
+
+      - name: Install Android 19 platform manually
+        run: |
+          mkdir -p /tmp/android19
+          curl -fL -o /tmp/android19.zip \
+            https://dl.google.com/android/repository/android-19_r04.zip
+          unzip -q /tmp/android19.zip -d /tmp/android19
+
+          PLATFORM_DIR=$(find /tmp/android19 -type f \
+            -name android.jar -printf '%h\n' | head -n 1)
+
+          test -n "$PLATFORM_DIR"
+
+          mkdir -p "$ANDROID_HOME/platforms/android-19"
+          cp -a "$PLATFORM_DIR/." \
+            "$ANDROID_HOME/platforms/android-19/"
+
+          test -f "$ANDROID_HOME/platforms/android-19/android.jar"
+
+          echo "Android 19 platform installed successfully"
+
+          
       - name: Build Alite
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
