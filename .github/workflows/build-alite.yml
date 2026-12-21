@@ -102,7 +102,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Alite-APK
+          name: Alite-APK-${{ github.run_id }}-${{ github.run_attempt }}
           path: bin/*-debug.apk
           if-no-files-found: error
 
